@@ -1,11 +1,11 @@
 import {ApplicationRef, Component, computed, DOCUMENT, effect, inject, PLATFORM_ID, Renderer2, ChangeDetectionStrategy} from '@angular/core';
-import {NavigationEnd, Router, RouterOutlet} from '@angular/router';
+import {RouterOutlet} from '@angular/router';
 import { HeaderComponent } from './components/shared/header/header.component';
 import { SettingsService } from './services/settings/settings.service';
 import { isPlatformBrowser } from '@angular/common';
 import { SwUpdate } from '@angular/service-worker';
 import {concat, interval} from 'rxjs';
-import {filter, first} from 'rxjs/operators';
+import {first} from 'rxjs/operators';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Time } from './utilities/constants';
 import { VERSION } from './version';
@@ -31,14 +31,14 @@ export class AppComponent {
   protected readonly snackbar = inject(MatSnackBar);
   protected readonly time = inject(TimeService);
 
-  private readonly router = inject(Router);
   private readonly canonical = inject(CanonicalService);
 
   rawBuildDate = VERSION.buildDate;
   buildDate = this.time.dateTimeFormatter.format(new Date(VERSION.buildDate));
-  private baseUrl = 'https://stopwatch.dougfenstermacher.com';
 
   constructor() {
+    this.canonical.init();
+
     if (isPlatformBrowser(this.platformId)) {
       effect(() => {
         const theme = this.settings.getEffectiveValue('theme');
@@ -64,13 +64,5 @@ export class AppComponent {
         }
       });
     }
-  }
-
-  ngOnInit(): void {
-    this.router.events
-      .pipe(filter(e => e instanceof NavigationEnd))
-      .subscribe((e: NavigationEnd) => {
-        this.canonical.set(`${this.baseUrl}${e.urlAfterRedirects}`);
-      });
   }
 }

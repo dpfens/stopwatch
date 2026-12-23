@@ -2,8 +2,8 @@
 
 A free, offline-capable, multi-stopwatch app for timing multiple people or events at once. Built for track and cross country coaches and anyone else who needs more than one timer without the enterprise price tag or advertising.
 
-* **Live app:** https://stopwatch.dougfenstermacher.com/ 
-* **About:** https://stopwatch.dougfenstermacher.com/about 
+* **Live app:** https://dougfenstermacher.com/stopwatch/
+* **About:** https://dougfenstermacher.com/stopwatch/about 
 
 
 Phone stopwatches handle one timer well. Timing several runners, with different kinds of splits, quickly turns into a mess of unlabeled times. Epochron is built for that situation: multiple independent timers, clear organization, and no fighting with the tool while the race is happening.

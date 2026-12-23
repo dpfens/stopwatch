@@ -46,7 +46,7 @@
           },
           "configurations": {
             "production": {
-              "baseHref": "/",
+              "baseHref": "/stopwatch/",
               "budgets": [
                 {
                   "type": "initial",

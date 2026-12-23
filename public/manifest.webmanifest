@@ -3,7 +3,7 @@
   "short_name": "tmp",
   "display": "standalone",
   "scope": "./",
-  "start_url": "./",
+  "start_url": "./stopwatch",
   "icons": [
     {
       "src": "icons/icon-72x72.png",
